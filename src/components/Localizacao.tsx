@@ -2,43 +2,32 @@ import { ExternalLink, MapPin, Navigation, Signpost } from "lucide-react";
 import { useState } from "react";
 import { celula } from "../config";
 import { linkMapa, linkRota, mapaEmbed } from "../lib";
+import MapaCartoon from "./MapaCartoon";
 import { Botao, Revela } from "./ui";
 import Letras from "./Letras";
 
 const aviso = "O endereço ainda não foi publicado. Pergunte para a gente pelo WhatsApp.";
 
 function Mapa() {
-  // no celular o mapa só captura o dedo depois de um toque, para não travar a rolagem
-  const [ativo, setAtivo] = useState(false);
-  // a prévia do Claude bloqueia mapas de outros sites; no site publicado o mapa aparece
-  if (import.meta.env.MODE === "single")
-    return (
-      <div className="grade grid h-full place-items-center p-8 text-center">
-        <div>
-          <MapPin className="mx-auto size-16 text-fogo" aria-hidden />
-          <p className="titulo mt-4 text-3xl">O mapa aparece no site publicado</p>
-          <p className="mt-2">Por enquanto, use o botão “Abrir no Google Maps”.</p>
-        </div>
-      </div>
-    );
-  if (!mapaEmbed)
-    return (
-      <div className="grid h-full place-items-center grade p-8 text-center">
-        <div>
-          <MapPin className="flutua mx-auto size-16 text-fogo" aria-hidden />
-          <p className="titulo mt-4 text-3xl">Mapa em breve</p>
-          <p className="mt-2 text-lilas/80">Ele aparece aqui quando o endereço for cadastrado.</p>
-        </div>
-      </div>
-    );
+  // começa no desenho; o mapa do Google só carrega se a pessoa pedir (mais leve)
+  const [real, setReal] = useState(false);
+  // a prévia do Claude bloqueia mapas de outros sites
+  const temReal = Boolean(mapaEmbed) && import.meta.env.MODE !== "single";
   return (
     <div className="relative h-full">
-      <iframe title="Mapa do local da célula" src={mapaEmbed} className="h-full w-full border-0" loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-      {!ativo && (
-        <button type="button" onClick={() => setAtivo(true)}
-          className="absolute inset-0 hidden items-end justify-center pb-5 pointer-coarse:flex">
-          <span className="rounded-xl bg-noite px-5 py-3 text-sm font-bold">Toque para mexer no mapa</span>
+      {real ? (
+        <iframe title="Mapa do local da célula" src={mapaEmbed} className="h-full w-full border-0"
+          referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+      ) : (
+        <>
+          <MapaCartoon />
+          <span className="absolute top-3 left-3 rounded-lg bg-noite px-3 py-1 text-xs font-bold">Desenho ilustrativo</span>
+        </>
+      )}
+      {temReal && (
+        <button type="button" onClick={() => setReal(!real)}
+          className="adesivo absolute right-3 bottom-3 min-h-11 rounded-xl bg-fogo px-4 text-sm font-bold text-noite">
+          {real ? "Voltar ao desenho" : "Ver mapa de verdade"}
         </button>
       )}
     </div>

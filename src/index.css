@@ -32,6 +32,11 @@ section[id] { scroll-margin-top: 0; }
 /* logo esticando para o lado: só transform, não pesa no celular */
 .estica { transform-origin: left center; animation: estica 1.4s ease-in-out infinite alternate; }
 @keyframes estica { to { transform: scaleX(1.18); } }
+/* mapa cartoon: pino pulando e caminho andando */
+.pino { animation: pino .9s ease-in-out infinite alternate; }
+@keyframes pino { to { transform: translateY(-12px); } }
+.trilha { animation: trilha 1s linear infinite; }
+@keyframes trilha { to { stroke-dashoffset: -18; } }
 .balanca { animation: balanca 3s ease-in-out infinite alternate; }
 @keyframes balanca { from { transform: rotate(-8deg); } to { transform: rotate(8deg) scale(1.06); } }
 
@@ -43,7 +48,7 @@ section[id] { scroll-margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .estica, .balanca, .confete, .fita, .flutua { animation: none; }
+  .pino, .trilha, .estica, .balanca, .confete, .fita, .flutua { animation: none; }
 }
 
 /* papel quadriculado */
