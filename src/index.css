@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noite: #14128a;
+  --color-ultra: #2724d8;
+  --color-lilas: #e0c4ff;
+  --color-fogo: #ff5a12;
+  --color-luz: #e0ff1f;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; background: var(--color-noite); }
+body { font-family: var(--font-sans); color: #fff; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+section[id] { scroll-margin-top: 0; }
+:focus-visible { outline: 3px solid var(--color-luz); outline-offset: 3px; }
+
+.titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: "opsz" 96;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* luz suave atrás do nome (parada: animar áreas grandes pesa no celular) */
+.brilho { pointer-events: none; background: radial-gradient(closest-side, rgb(139 61 255 / .75), transparent); }
+.confete { animation: confete ease-in-out infinite alternate; }
+@keyframes confete { to { transform: translate(12px, -40px) rotate(200deg); } }
+/* logo esticando para o lado: só transform, não pesa no celular */
+.estica { transform-origin: left center; animation: estica 1.4s ease-in-out infinite alternate; }
+@keyframes estica { to { transform: scaleX(1.18); } }
+.balanca { animation: balanca 3s ease-in-out infinite alternate; }
+@keyframes balanca { from { transform: rotate(-8deg); } to { transform: rotate(8deg) scale(1.06); } }
+
+.fita { animation: fita 28s linear infinite; }
+@keyframes fita { to { transform: translateX(-50%); } }
+
+.flutua { animation: flutua 6s ease-in-out infinite alternate; }
+@keyframes flutua { from { transform: translateY(-8px); } to { transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .estica, .balanca, .confete, .fita, .flutua { animation: none; }
+}
+
+/* papel quadriculado */
+.grade { background-image: linear-gradient(rgb(255 255 255 / .13) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .13) 1px, transparent 1px); background-size: 56px 56px; }
+.grade-clara { background-image: linear-gradient(rgb(255 255 255 / .5) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .5) 1px, transparent 1px); background-size: 56px 56px; }
+.pontilhado { background-image: radial-gradient(rgb(20 18 138 / .18) 1px, transparent 1px); background-size: 7px 7px; }
+.adesivo { box-shadow: -5px 5px 0 #0b0a3d; }
+
